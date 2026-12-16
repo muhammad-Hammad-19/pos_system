@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Contact" ADD COLUMN "accountName" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Contact" ADD COLUMN "accountTitle" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Contact" ADD COLUMN "ibanNumber" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "Contact" ADD COLUMN "accountNo" TEXT NOT NULL DEFAULT '';

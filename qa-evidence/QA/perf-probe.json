@@ -1,0 +1,194 @@
+{
+  "dataset": {
+    "products": 300,
+    "customers": 40,
+    "purchases": 30,
+    "sales": 600,
+    "receipts": 40,
+    "journals": 1671
+  },
+  "posting": {
+    "createProduct": {
+      "n": 300,
+      "medianMs": 24,
+      "p95Ms": 34.3,
+      "maxMs": 64.3
+    },
+    "purchase10Lines": {
+      "n": 30,
+      "medianMs": 130.9,
+      "p95Ms": 317.8,
+      "maxMs": 804.1
+    },
+    "sale3Lines": {
+      "n": 600,
+      "medianMs": 78.4,
+      "p95Ms": 122.4,
+      "maxMs": 589.3
+    },
+    "customerReceipt": {
+      "n": 40,
+      "medianMs": 79.8,
+      "p95Ms": 93.7,
+      "maxMs": 94.3
+    }
+  },
+  "reads": {
+    "/api/products": {
+      "n": 5,
+      "medianMs": 29.5,
+      "p95Ms": 32.7,
+      "maxMs": 32.7,
+      "responseKB": 121
+    },
+    "/api/contacts": {
+      "n": 5,
+      "medianMs": 11.2,
+      "p95Ms": 19.3,
+      "maxMs": 19.3,
+      "responseKB": 13
+    },
+    "/api/accounts": {
+      "n": 5,
+      "medianMs": 51.4,
+      "p95Ms": 54.8,
+      "maxMs": 54.8,
+      "responseKB": 5
+    },
+    "/api/vouchers": {
+      "n": 5,
+      "medianMs": 148.6,
+      "p95Ms": 154.7,
+      "maxMs": 154.7,
+      "responseKB": 608
+    },
+    "/api/sales": {
+      "n": 5,
+      "medianMs": 183.7,
+      "p95Ms": 200.1,
+      "maxMs": 200.1,
+      "responseKB": 1210
+    },
+    "/api/purchases": {
+      "n": 5,
+      "medianMs": 30.4,
+      "p95Ms": 39.9,
+      "maxMs": 39.9,
+      "responseKB": 166
+    },
+    "/api/inventory/summary": {
+      "n": 5,
+      "medianMs": 18.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4,
+      "responseKB": 47
+    },
+    "/api/inventory/movements": {
+      "n": 5,
+      "medianMs": 79.3,
+      "p95Ms": 85.1,
+      "maxMs": 85.1,
+      "responseKB": 527
+    },
+    "/api/payments/contact-balances": {
+      "n": 5,
+      "medianMs": 136.8,
+      "p95Ms": 158.7,
+      "maxMs": 158.7,
+      "responseKB": 6
+    },
+    "/api/payments/settlements": {
+      "n": 5,
+      "medianMs": 18.3,
+      "p95Ms": 52.8,
+      "maxMs": 52.8,
+      "responseKB": 108
+    },
+    "/api/reports/dashboard": {
+      "n": 5,
+      "medianMs": 165.4,
+      "p95Ms": 172.8,
+      "maxMs": 172.8,
+      "responseKB": 2
+    },
+    "/api/reports/trial-balance": {
+      "n": 5,
+      "medianMs": 144.2,
+      "p95Ms": 167.3,
+      "maxMs": 167.3,
+      "responseKB": 7
+    },
+    "/api/reports/profit-loss": {
+      "n": 5,
+      "medianMs": 136.4,
+      "p95Ms": 146.8,
+      "maxMs": 146.8,
+      "responseKB": 0
+    },
+    "/api/reports/balance-sheet": {
+      "n": 5,
+      "medianMs": 142,
+      "p95Ms": 151.6,
+      "maxMs": 151.6,
+      "responseKB": 4
+    },
+    "/api/reports/stock": {
+      "n": 5,
+      "medianMs": 35.8,
+      "p95Ms": 46.4,
+      "maxMs": 46.4,
+      "responseKB": 57
+    },
+    "/api/reports/sales-summary": {
+      "n": 5,
+      "medianMs": 55.6,
+      "p95Ms": 68.4,
+      "maxMs": 68.4,
+      "responseKB": 11
+    },
+    "/api/reports/purchase-summary": {
+      "n": 5,
+      "medianMs": 14.7,
+      "p95Ms": 18.5,
+      "maxMs": 18.5,
+      "responseKB": 7
+    },
+    "/api/reports/contact-balances": {
+      "n": 5,
+      "medianMs": 144.7,
+      "p95Ms": 200.9,
+      "maxMs": 200.9,
+      "responseKB": 10
+    },
+    "/api/reports/cash-book": {
+      "n": 5,
+      "medianMs": 142,
+      "p95Ms": 272.7,
+      "maxMs": 272.7,
+      "responseKB": 103
+    },
+    "/api/reports/daily-transactions": {
+      "n": 5,
+      "medianMs": 149.2,
+      "p95Ms": 153.5,
+      "maxMs": 153.5,
+      "responseKB": 19
+    },
+    "/api/reports/recovery": {
+      "n": 5,
+      "medianMs": 25.7,
+      "p95Ms": 30.9,
+      "maxMs": 30.9,
+      "responseKB": 72
+    }
+  },
+  "reconciliation": {
+    "totalDebitPaisa": 861810000,
+    "totalCreditPaisa": 861810000,
+    "debitMinusCreditPaisa": 0,
+    "inventoryGlPaisa": 280590000,
+    "fifoStockValuePaisa": 280590000,
+    "inventoryGlMinusFifoPaisa": 0,
+    "productsWithNegativeStock": 0
+  }
+}

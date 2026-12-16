@@ -1,0 +1,255 @@
+{
+  "startedAt": "2026-12-06T15:08:13.557Z",
+  "runDir": "C:\\Users\\MUHAMM~1\\AppData\\Local\\Temp\\isysware-e1-smoke-rBF4s8",
+  "checks": [
+    {
+      "name": "Electron origin is app://isysware-erp",
+      "ok": true,
+      "detail": "app://isysware-erp"
+    },
+    {
+      "name": "Preload bridge exposed & Node globals absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Loopback API allocated on 127.0.0.1",
+      "ok": true,
+      "detail": "http://127.0.0.1:64014"
+    },
+    {
+      "name": "Database lives in isolated ERP_DATA_DIR",
+      "ok": true,
+      "detail": "C:\\Users\\MUHAMM~1\\AppData\\Local\\Temp\\isysware-e1-smoke-rBF4s8\\Database\\trading_erp.sqlite"
+    },
+    {
+      "name": "Printer discovery returns array",
+      "ok": true,
+      "detail": "count=4"
+    },
+    {
+      "name": "First launch shows Owner Setup screen",
+      "ok": true,
+      "detail": "Create the Owner account"
+    },
+    {
+      "name": "Owner created and logged in on Electron desktop UI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Session token stored in sessionStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API rejects requests without X-Desktop-Token (403)",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "Masters created in SQLite",
+      "ok": true,
+      "detail": "sup=201 cust=201 emp=201 prod=201"
+    },
+    {
+      "name": "Opening Cash & Bank posted",
+      "ok": true,
+      "detail": "cash=201 bank=201"
+    },
+    {
+      "name": "Scenario A purchases posted",
+      "ok": true,
+      "detail": "p1=201 p2=201"
+    },
+    {
+      "name": "Scenario A sales posted",
+      "ok": true,
+      "detail": "s1=201 s2=201"
+    },
+    {
+      "name": "Scenario A payments & transfer posted",
+      "ok": true,
+      "detail": "pay1=201 pay2=201 pay3=201 pay4=201 trf=201"
+    },
+    {
+      "name": "Scenario A financial statements reconcile (TB 303,900, Net Profit 1,000, Assets 302,000)",
+      "ok": true,
+      "detail": "TB=30390000 NP=100000 Assets=30200000"
+    },
+    {
+      "name": "Trial Balance UI displays 303,900 in Electron window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV export saved through native dialog with Scenario A totals",
+      "ok": true,
+      "detail": "bytes=2742"
+    },
+    {
+      "name": "Excel export saved through native dialog (valid .xlsx container)",
+      "ok": true,
+      "detail": "head=PK"
+    },
+    {
+      "name": "PDF generated offline through native save dialog",
+      "ok": true,
+      "detail": "bytes=31533"
+    },
+    {
+      "name": "80mm receipt PDF generated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Cancelled save dialog writes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Overwrite of live database and application files refused",
+      "ok": true,
+      "detail": "db=\"Error invoking remote method 'desktop:save-export-file': Err\" app=\"Error invoking remote method 'desktop:save-export-file': Err\""
+    },
+    {
+      "name": "Malformed IPC arguments rejected",
+      "ok": true,
+      "detail": "rejected=5/5"
+    },
+    {
+      "name": "Restore picker validates file content and refuses the live database",
+      "ok": true,
+      "detail": "fake=\"Error invoking remote method 'desktop:open-restore\" live=\"Error invoking remote method 'desktop:open-restore\""
+    },
+    {
+      "name": "Bridge exposes only the approved desktop functions; popups denied",
+      "ok": true,
+      "detail": "exportHtmlToPdf,getApiConfig,getDesktopInfo,isDesktop,listPrinters,openImageFile,openImportFile,openRestoreFile,printHtml,saveBackupCopy,saveExportFile"
+    },
+    {
+      "name": "Backup created via SQLite VACUUM INTO",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Backup copy saved to a chosen destination as a real SQLite file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Post-backup expense posted (books now differ from the backup)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Urdu RTL direction persists across reload in Electron",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Electron app closed cleanly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Backend process stopped with the app (port released, no orphan)",
+      "ok": true,
+      "detail": "port=64014"
+    },
+    {
+      "name": "Database files left in place after shutdown",
+      "ok": true,
+      "detail": "trading_erp.sqlite,trading_erp.sqlite-shm,trading_erp.sqlite-wal"
+    },
+    {
+      "name": "Subsequent launch skips Owner Setup and loads Login directly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Login screen opens in the saved language (Urdu, RTL)",
+      "ok": true,
+      "detail": "dir=rtl"
+    },
+    {
+      "name": "Second launch exits and does not start a second backend",
+      "ok": true,
+      "detail": "exit=0 backendStarts=2"
+    },
+    {
+      "name": "Committed Scenario A balances identical after desktop restart",
+      "ok": true,
+      "detail": "TB=30390000"
+    },
+    {
+      "name": "Restore round-trip succeeded and requires reauth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pre-restore session token revoked after restore",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "After restore: books equal the backup (post-backup expense gone, language back to English)",
+      "ok": true,
+      "detail": "TB=30390000 NP=100000 dir=ltr"
+    },
+    {
+      "name": "After restore: stock 6 pcs worth 900 and the Owner account are intact",
+      "ok": true,
+      "detail": "onHand=6 value=90000"
+    },
+    {
+      "name": "New transactions post normally after restore",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "Backend stopped after second session (no orphan)",
+      "ok": true,
+      "detail": "port=64043"
+    },
+    {
+      "name": "Restart after restore keeps the committed data (Net Profit 975 after the Rs. 25 expense)",
+      "ok": true,
+      "detail": "NP=97500"
+    },
+    {
+      "name": "Every launch verified database integrity before opening the window",
+      "ok": true,
+      "detail": "integrityPasses=3 migrationRuns=1"
+    },
+    {
+      "name": "Desktop log contains zero plaintext passwords or tokens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero external network requests during entire Electron run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero console errors during entire Electron run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "externalRequests": [],
+  "consoleErrors": [],
+  "pass": true,
+  "runtime": {
+    "packaged": false,
+    "version": "45.6.1",
+    "name": "iSysware Trading ERP",
+    "exe": "D:\\hammad\\Junaid-POS-System\\node_modules\\electron\\dist\\electron.exe",
+    "electron": "45.6.1",
+    "userData": "C:\\Users\\muhammad ukasha\\AppData\\Roaming\\iSysware Trading ERP",
+    "loginItem": false
+  },
+  "expectRefusedCalls": false,
+  "finishedAt": "2026-12-06T15:08:46.956Z"
+}

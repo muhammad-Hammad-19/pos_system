@@ -1,0 +1,23 @@
+{
+  "name": "@isysware/electron",
+  "version": "1.0.5",
+  "private": true,
+  "description": "iSysware Trading ERP — Electron Desktop Shell",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "electron .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

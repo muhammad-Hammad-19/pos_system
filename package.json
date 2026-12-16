@@ -1,0 +1,23 @@
+{
+  "name": "junaid-pos-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Junaid POS System / iSysware Offline Trading ERP",
+  "workspaces": [
+    "shared",
+    "frontend",
+    "electron"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=shared run typecheck && npm --workspace=frontend run build",
+    "typecheck": "npm --workspace=shared run typecheck && npm --workspace=frontend run typecheck && npm --workspace=electron run typecheck",
+    "lint": "npm --workspace=frontend run lint",
+    "test": "npm --workspace=frontend run test",
+    "electron:build": "npm --workspace=shared run typecheck && npm --workspace=frontend run build && npm --prefix backend run build && npm --workspace=electron run build",
+    "electron:start": "npm --workspace=electron run start",
+    "electron:test": "npm --workspace=electron run test",
+    "release:stage": "node electron/scripts/stage-release.mjs",
+    "release:installer": "npm run electron:build && npm run release:stage && electron-builder --config electron/electron-builder.config.cjs --win nsis --x64"
+  }
+}

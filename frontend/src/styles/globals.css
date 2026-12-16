@@ -1,0 +1,720 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+
+  h3 {
+    font-size: 14px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  input[type='number'],
+  input[type='tel'],
+  input[type='date'],
+  input[type='password'] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Numeric & mixed-directionality isolation */
+.num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Inter', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unframed logo preservation: never crop, stretch, mask, or force circle */
+.erp-logo-unframed {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  filter: none;
+  clip-path: none;
+}
+
+.erp-sidebar-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Urdu RTL Nastaleeq optical tuning matching V34 */
+html[dir='rtl'] body {
+  font-family: var(--urdu-font);
+  font-size: 13px;
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] .brand-title {
+  letter-spacing: 0;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+
+html[dir='rtl'] h1 {
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+html[dir='rtl'] h2 {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+html[dir='rtl'] h3 {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+html[dir='rtl'] input[type='number'],
+html[dir='rtl'] input[type='tel'],
+html[dir='rtl'] input[type='date'],
+html[dir='rtl'] input[type='password'],
+html[dir='rtl'] input[data-ltr='true'],
+html[dir='rtl'] select[data-ltr='true'],
+html[dir='rtl'] .num,
+html[dir='rtl'] td.num {
+  font-family: 'Inter', Arial, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir='rtl'] th.num {
+  font-family: var(--urdu-font);
+  direction: rtl;
+}
+
+html[dir='rtl'] th.num.text-end,
+html[dir='rtl'] td.num.text-end {
+  text-align: left;
+}
+
+html[dir='rtl'] td.num:not(.text-end):not(.text-center) {
+  text-align: right;
+}
+
+html[dir='rtl'] input[type='number'],
+html[dir='rtl'] input[type='tel'],
+html[dir='rtl'] input[type='date'],
+html[dir='rtl'] input[type='password'],
+html[dir='rtl'] input[data-ltr='true'] {
+  text-align: left;
+}
+
+html[dir='rtl'] input:not([type='checkbox']):not([type='radio']):not([type='number']):not([type='tel']):not([type='date']):not([type='password']),
+html[dir='rtl'] select:not([data-ltr='true']),
+html[dir='rtl'] textarea {
+  line-height: 1.85;
+}
+
+html[dir='rtl'] .btn-erp,
+html[dir='rtl'] .nav-item,
+html[dir='rtl'] .subnav-item {
+  line-height: 1.8;
+}
+
+/* Home shortcut grid matching compact V35 layout */
+.classic-shortcuts {
+  max-width: 820px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 16px;
+  justify-items: center;
+}
+
+.classic-shortcut-last-centered:last-child {
+  grid-column: 3;
+}
+
+@media (max-width: 900px) {
+  .classic-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 10px;
+    margin-top: 20px;
+  }
+
+  .classic-shortcut-last-centered:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .classic-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Deterministic V35 sidebar & shortcut components backed by CSS custom properties */
+@layer components {
+  .erp-sidebar {
+    background-color: var(--sidebar-bg, #892426);
+    border-inline-end: 1px solid var(--sidebar-border, #731c1e);
+    color: #ffffff;
+  }
+
+  .erp-sidebar .thin-scroll {
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  }
+
+  .erp-sidebar-group-label {
+    color: var(--gold, #E7BC75);
+  }
+
+  .erp-sidebar-item {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .erp-sidebar-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .erp-sidebar-item-active {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-inline-start: 3px solid var(--gold, #E7BC75);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .erp-sidebar-subitem {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .erp-sidebar-subitem:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .erp-sidebar-subitem-active {
+    background-color: var(--brand, #B33132);
+    box-shadow: inset 0 0 0 1px rgba(231, 188, 117, 0.72);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .erp-shortcut-circle {
+    background-color: var(--brand, #B33132);
+    border: 1px solid rgba(146, 36, 38, 0.25);
+    color: #ffffff;
+  }
+
+  .group:hover .erp-shortcut-circle,
+  .group:focus-visible .erp-shortcut-circle {
+    background-color: var(--brand-hover, #922426);
+    border-color: var(--gold, #E7BC75);
+  }
+
+  /* Compact controls inside inline editable transaction grids */
+  .erp-grid-compact input:not([type='checkbox']):not([type='radio']),
+  .erp-grid-compact select,
+  .erp-grid-compact [role='combobox'] {
+    height: 34px;
+    min-height: 34px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+/* Custom thin scrollbar for desktop sidebar & tables */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #DFC3BE transparent;
+}
+
+/* Print / Save-as-PDF root (hidden on screen, sole output when printing) */
+#erp-print-root {
+  display: none;
+}
+
+@media print {
+  body>*:not(#erp-print-root) {
+    display: none !important;
+  }
+
+  #erp-print-root {
+    display: block !important;
+    background: #ffffff !important;
+    color: #262626 !important;
+    width: 100% !important;
+  }
+
+  #erp-print-root.erp-print-thermal {
+    max-width: 80mm !important;
+    margin: 0 !important;
+    color: #000000 !important;
+  }
+
+  .erp-print-doc {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .erp-print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #892426;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .erp-print-head h2 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    color: #892426;
+  }
+
+  .erp-print-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #B33132;
+  }
+
+  .erp-print-meta {
+    text-align: end;
+    font-size: 10.5px;
+    color: #665B59;
+  }
+
+  .erp-print-section {
+    margin-bottom: 14px;
+    break-inside: auto;
+  }
+
+  .erp-print-sec-title {
+    margin: 0 0 6px;
+    padding: 4px 8px;
+    background: #F9E9E6 !important;
+    color: #731E20 !important;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .erp-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .erp-print-table thead {
+    display: table-header-group;
+  }
+
+  .erp-print-table th,
+  .erp-print-table td {
+    border: 1px solid #E5DAD8;
+    padding: 5px 6px;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .erp-print-table th {
+    background: #F9E9E6 !important;
+    color: #731E20 !important;
+    font-weight: 600;
+  }
+
+  .erp-print-table th.num,
+  .erp-print-table td.num {
+    text-align: end;
+  }
+
+  .erp-print-table td.num {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .erp-print-table tr {
+    break-inside: avoid;
+  }
+
+  .erp-print-table tfoot td {
+    background: #F7F5F4 !important;
+    font-weight: 600;
+  }
+
+  .erp-inv-sheet {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .erp-inv-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .erp-cash-memo {
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .erp-cash-memo--80mm {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    padding: 2mm !important;
+  }
+
+  .erp-cash-memo--A5,
+  .erp-cash-memo--A4 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Monochrome Cash Memo Invoice (80mm, A5, A4) — screen & print */
+.erp-cash-memo {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #d4d4d4;
+  border-radius: 0;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-cash-memo--80mm {
+  width: min(78mm, 100%);
+  margin: 0 auto;
+  padding: 3mm 2.5mm;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.erp-cash-memo--A5 {
+  width: min(134mm, 100%);
+  margin: 0 auto;
+  padding: 5mm;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.erp-cash-memo--A4 {
+  width: min(192mm, 100%);
+  margin: 0 auto;
+  padding: 6mm;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.erp-cm-header {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.erp-cash-memo--80mm .erp-cm-header {
+  grid-template-columns: 44px 1fr 20px;
+}
+
+.erp-cm-logo {
+  max-height: 44px;
+  max-width: 56px;
+  object-fit: contain;
+  display: block;
+}
+
+.erp-cash-memo--80mm .erp-cm-logo {
+  max-height: 34px;
+  max-width: 44px;
+}
+
+.erp-cm-center {
+  text-align: center;
+}
+
+.erp-cm-biz-name {
+  font-weight: 700;
+  font-size: 1.35em;
+  letter-spacing: 0.03em;
+  color: #000000;
+}
+
+.erp-cm-biz-meta {
+  font-size: 0.88em;
+  color: #000000;
+}
+
+.erp-cm-heading-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  border-bottom: 1.5px solid #000000;
+  padding: 2px 0 3px;
+  margin-bottom: 5px;
+}
+
+.erp-cm-heading {
+  font-weight: 700;
+  font-size: 1.35em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.erp-cm-date-right {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 3px;
+  font-size: 0.92em;
+  color: #000000;
+}
+
+.erp-cm-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+  font-size: 0.96em;
+}
+
+.erp-cm-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.erp-cm-meta-label {
+  min-width: 58px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.erp-cm-digit-boxes {
+  display: inline-flex;
+  border: 1px solid #000000;
+}
+
+.erp-cm-digit-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  border-inline-end: 1px solid #000000;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.erp-cm-digit-box:last-child {
+  border-inline-end: none;
+}
+
+.erp-cm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-cm-table thead {
+  display: table-header-group;
+}
+
+.erp-cm-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.erp-cm-table th {
+  border-top: 1.5px solid #000000;
+  border-bottom: 1.5px solid #000000;
+  border-inline-end: 1px solid #000000;
+  padding: 3px 4px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+  text-align: start;
+}
+
+.erp-cm-table th:last-child {
+  border-inline-end: none;
+}
+
+.erp-cm-table td {
+  border-bottom: 1px solid #999999;
+  padding: 3px 4px;
+  color: #000000;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.erp-cm-table th.num,
+.erp-cm-table td.num {
+  text-align: end;
+}
+
+.erp-cm-table td.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.erp-cm-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.erp-cm-left-summary {
+  flex: 0 0 auto;
+  font-size: 0.92em;
+}
+
+.erp-cm-qty-table {
+  border-collapse: collapse;
+}
+
+.erp-cm-qty-table td {
+  border: 1px solid #000000;
+  padding: 2px 6px;
+  color: #000000;
+}
+
+.erp-cm-right-summary {
+  flex: 1 1 auto;
+  max-width: 240px;
+  margin-inline-start: auto;
+  border-top: 1.5px solid #000000;
+  border-bottom: 1.5px solid #000000;
+  font-size: 0.96em;
+}
+
+.erp-cash-memo--80mm .erp-cm-bottom {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.erp-cash-memo--80mm .erp-cm-left-summary {
+  width: 100%;
+}
+
+.erp-cash-memo--80mm .erp-cm-qty-table {
+  width: 100%;
+}
+
+.erp-cash-memo--80mm .erp-cm-right-summary {
+  width: 100%;
+  max-width: 100%;
+  margin-inline-start: 0;
+}
+
+.erp-cash-memo--80mm .erp-cm-sum-row span:last-child {
+  white-space: nowrap;
+}
+
+.erp-cm-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.erp-cm-sum-row--total {
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  margin: 2px 0;
+  padding: 2.5px 0;
+  font-weight: 700;
+}
+
+.erp-cm-sum-row--strong {
+  border-top: 1px solid #000000;
+  margin-top: 2px;
+  padding-top: 2.5px;
+  font-weight: 700;
+}
+
+.erp-cm-thanks {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.95em;
+  color: #000000;
+}
+
+.erp-cm-footer {
+  margin-top: 6px;
+  border-top: 1px solid #000000;
+  padding-top: 4px;
+  text-align: center;
+  font-size: 0.86em;
+  color: #000000;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

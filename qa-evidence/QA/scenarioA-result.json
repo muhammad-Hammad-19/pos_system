@@ -1,0 +1,759 @@
+{
+  "scenario": "Scenario A",
+  "startedAt": "2026-12-03T17:59:00.583Z",
+  "finishedAt": "2026-12-03T17:59:51.558Z",
+  "runFolder": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z",
+  "backend": "http://127.0.0.1:4020",
+  "frontend": "http://127.0.0.1:4183",
+  "steps": [
+    {
+      "name": "Create Owner account (first-run screen)",
+      "ok": true,
+      "detail": "HTTP 201; toast \"Owner account created. Please sign in.\"; login form shown",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/01-create-owner-account-first-run-screen.png",
+      "ms": 1566
+    },
+    {
+      "name": "Log in as Owner",
+      "ok": true,
+      "detail": "Logged in at http://127.0.0.1:4183/#/; business date shown: 03 Dec 2026",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/02-log-in-as-owner.png",
+      "ms": 664
+    },
+    {
+      "name": "Create supplier",
+      "ok": true,
+      "detail": "HTTP 201; toast \"Saved successfully.\"; \"E2E Supplier Alpha\" listed in the table",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/03-create-supplier.png",
+      "ms": 511
+    },
+    {
+      "name": "Create credit customer",
+      "ok": true,
+      "detail": "HTTP 201; toast \"Saved successfully.\"; \"E2E Customer Beta\" listed in the table",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/04-create-credit-customer.png",
+      "ms": 331
+    },
+    {
+      "name": "Create employee",
+      "ok": true,
+      "detail": "HTTP 201; toast \"Saved successfully.\"; employee listed",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/05-create-employee.png",
+      "ms": 455
+    },
+    {
+      "name": "Create product (Piece, purchase 100 / wholesale 200 / retail 250)",
+      "ok": true,
+      "detail": "HTTP 201; row: BT-101 E2E Widget — Piece 100.00 200.00 250.00 BT-101 — Active Edit Print barcode Package sizes Deactivate Delete",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/06-create-product-piece-purchase-100-wholesale-200-retail-250.png",
+      "ms": 544
+    },
+    {
+      "name": "Opening Cash 200,000",
+      "ok": true,
+      "detail": "HTTP 201; ref OB-0001; toast \"Opening balance posted successfully.\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/07-opening-cash-200-000.png",
+      "ms": 574
+    },
+    {
+      "name": "Opening Bank 100,000",
+      "ok": true,
+      "detail": "HTTP 201; ref OB-0002; toast \"Opening balance posted successfully.\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/08-opening-bank-100-000.png",
+      "ms": 793
+    },
+    {
+      "name": "Credit purchase 10 pcs @100 (nothing paid)",
+      "ok": true,
+      "detail": "HTTP 201; PUR-0003; default rate 100.00 -> entered 100; qty 10; total 1000; paid 0; payable 1000",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/09-credit-purchase-10-pcs-100-nothing-paid.png",
+      "ms": 1023
+    },
+    {
+      "name": "Partial-payment purchase 10 pcs @150, paying 500 cash",
+      "ok": true,
+      "detail": "HTTP 201; PUR-0004; default rate 100.00 -> entered 150; qty 10; total 1500; paid 500; payable 1000",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/10-partial-payment-purchase-10-pcs-150-paying-500-cash.png",
+      "ms": 1369
+    },
+    {
+      "name": "Credit wholesale sale 12 pcs @200",
+      "ok": true,
+      "detail": "HTTP 201; INV-0005; saleType Wholesale; price type on arrival Retail; default rate 200.00; qty 12 @ 200; total 2400; tendered 0",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/11-credit-wholesale-sale-12-pcs-200.png",
+      "ms": 889
+    },
+    {
+      "name": "Paid retail sale 2 pcs @250 (cash)",
+      "ok": true,
+      "detail": "HTTP 201; INV-0006; saleType Retail; price type on arrival Retail; default rate 250.00; qty 2 @ 250; total 500; tendered 500",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/12-paid-retail-sale-2-pcs-250-cash.png",
+      "ms": 717
+    },
+    {
+      "name": "Customer recovery (receipt) 800 cash",
+      "ok": true,
+      "detail": "HTTP 201; RCV-0002; 1000 Dr 800 Cr 0; 1100 Dr 0 Cr 800; toast \"Posted 1 settlement entry/entries.\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/13-customer-recovery-receipt-800-cash.png",
+      "ms": 704
+    },
+    {
+      "name": "Supplier payment 1,000 from bank",
+      "ok": true,
+      "detail": "HTTP 201; PAY-0004; 2000 Dr 1000 Cr 0; 1010 Dr 0 Cr 1000; toast \"Posted 1 settlement entry/entries.\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/14-supplier-payment-1-000-from-bank.png",
+      "ms": 640
+    },
+    {
+      "name": "Cash expense 300",
+      "ok": true,
+      "detail": "HTTP 201; EXP-0001; 6-007 Dr 300 Cr 0; 1000 Dr 0 Cr 300; toast \"Posted 1 settlement entry/entries.\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/15-cash-expense-300.png",
+      "ms": 606
+    },
+    {
+      "name": "Staff advance 400 cash",
+      "ok": true,
+      "detail": "HTTP 201; PAY-0007; 1120 Dr 400 Cr 0; 1000 Dr 0 Cr 400; toast \"Posted 1 settlement entry/entries.\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/16-staff-advance-400-cash.png",
+      "ms": 606
+    },
+    {
+      "name": "Cash to Bank transfer 10,000",
+      "ok": true,
+      "detail": "HTTP 201; TRF-0008; toast \"Saved successfully. · TRF-0008\"",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/17-cash-to-bank-transfer-10-000.png",
+      "ms": 572
+    },
+    {
+      "name": "Verify figures via API",
+      "ok": true,
+      "detail": "26 API figures match",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/18-verify-figures-via-api.png",
+      "ms": 214
+    },
+    {
+      "name": "Verify Trial Balance page",
+      "ok": true,
+      "detail": "13 Trial Balance UI figures match",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/19-verify-trial-balance-page.png",
+      "ms": 465
+    },
+    {
+      "name": "Verify Balance Sheet page",
+      "ok": true,
+      "detail": "12 Balance Sheet UI figures match",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/20-verify-balance-sheet-page.png",
+      "ms": 399
+    },
+    {
+      "name": "Verify Profit & Loss page",
+      "ok": true,
+      "detail": "7 Profit & Loss UI figures match",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/21-verify-profit-loss-page.png",
+      "ms": 431
+    },
+    {
+      "name": "Verify Stock Report page",
+      "ok": true,
+      "detail": "2 Stock Report UI figures match",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/22-verify-stock-report-page.png",
+      "ms": 214
+    },
+    {
+      "name": "Export Trial Balance to CSV and Excel",
+      "ok": true,
+      "detail": "CSV Trial_Balance.csv (2746 bytes, totals present); XLSX Trial_Balance.xlsx (8270 bytes)",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/23-export-trial-balance-to-csv-and-excel.png",
+      "ms": 1335
+    },
+    {
+      "name": "Backup Now downloads a real database file",
+      "ok": true,
+      "detail": "isysware-erp-2026-12-03-2026-12-03T17-59-25-694Z-6ccbd86c.db (614400 bytes) downloaded; history lists the Manual backup; real data path shown",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/24-backup-now-downloads-a-real-database-file.png",
+      "ms": 1185
+    },
+    {
+      "name": "Restore from an uploaded backup file forces sign-in and keeps the books",
+      "ok": true,
+      "detail": "Restore HTTP 200; app returned to the login screen; owner signed in again; safety backup listed",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/25-restore-from-an-uploaded-backup-file-forces-sign-in-and-keeps-the-books.png",
+      "ms": 2555
+    },
+    {
+      "name": "Trial Balance unchanged after restore",
+      "ok": true,
+      "detail": "13 Trial Balance UI figures match",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/26-trial-balance-unchanged-after-restore.png",
+      "ms": 705
+    },
+    {
+      "name": "Restricted user is limited by the screen and by the backend",
+      "ok": true,
+      "detail": "Paid Sale opens; 4 screens denied in the UI; 6 backend calls refused with 403; token rejected after logout",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/27-restricted-user-is-limited-by-the-screen-and-by-the-backend.png",
+      "ms": 2053
+    },
+    {
+      "name": "Print / PDF of the Trial Balance carries the same totals",
+      "ok": true,
+      "detail": "Print view contains title, cash balance and totals; PDF written (22312 bytes)",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/28-print-pdf-of-the-trial-balance-carries-the-same-totals.png",
+      "ms": 737
+    },
+    {
+      "name": "Day End closes the day, locks it and changes no balances",
+      "ok": true,
+      "detail": "Closed 2026-12-03, next 2026-12-04; journals unchanged (15); late posting HTTP 409; second close HTTP 409; Day End backup saved",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/29-day-end-closes-the-day-locks-it-and-changes-no-balances.png",
+      "ms": 1774
+    },
+    {
+      "name": "Trial Balance unchanged after Day End",
+      "ok": true,
+      "detail": "Trial Balance still shows Cash 190,100.00 and totals 303,900.00 on the new business date",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/30-trial-balance-unchanged-after-day-end.png",
+      "ms": 396
+    },
+    {
+      "name": "All routes render in English",
+      "ok": true,
+      "detail": "67 routes rendered in EN with real backend data, no console errors, no failed requests",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/31-all-routes-render-in-english.png",
+      "ms": 7912
+    },
+    {
+      "name": "All routes render in Urdu (RTL)",
+      "ok": true,
+      "detail": "67 routes rendered in UR with real backend data, no console errors, no failed requests",
+      "screenshot": "C:/Users/MUHAMM~1/AppData/Local/Temp/claude/s/983328620389/scratchpad/e2e-agent/runs/run-2026-12-03T17-59-00-581Z/32-all-routes-render-in-urdu-rtl.png",
+      "ms": 8388
+    }
+  ],
+  "figures": [
+    {
+      "name": "Cash (1000)",
+      "expected": 190100,
+      "actual": 190100,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Bank (1010)",
+      "expected": 109000,
+      "actual": 109000,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Receivables (1100)",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Staff Advances (1120)",
+      "expected": 400,
+      "actual": 400,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Inventory (1200)",
+      "expected": 900,
+      "actual": 900,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Payables (2000)",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "api",
+      "note": "credit balance (sign flipped)"
+    },
+    {
+      "name": "Owner Capital (3000)",
+      "expected": 300000,
+      "actual": 300000,
+      "pass": true,
+      "source": "api",
+      "note": "credit balance (sign flipped)"
+    },
+    {
+      "name": "Retail sales (4000)",
+      "expected": 500,
+      "actual": 500,
+      "pass": true,
+      "source": "api",
+      "note": "credit balance (sign flipped)"
+    },
+    {
+      "name": "Wholesale sales (4010)",
+      "expected": 2400,
+      "actual": 2400,
+      "pass": true,
+      "source": "api",
+      "note": "credit balance (sign flipped)"
+    },
+    {
+      "name": "COGS (5000)",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Remaining stock pcs (inventory summary)",
+      "expected": 6,
+      "actual": 6,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Stock value (inventory summary)",
+      "expected": 900,
+      "actual": 900,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L Retail sales",
+      "expected": 500,
+      "actual": 500,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L Wholesale sales",
+      "expected": 2400,
+      "actual": 2400,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L Net Sales",
+      "expected": 2900,
+      "actual": 2900,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L COGS",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L Gross Profit",
+      "expected": 1300,
+      "actual": 1300,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L Expenses",
+      "expected": 300,
+      "actual": 300,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "P&L Net Profit",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Balance Sheet Total Assets",
+      "expected": 302000,
+      "actual": 302000,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Balance Sheet Liabilities + Equity",
+      "expected": 302000,
+      "actual": 302000,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Balance Sheet Total Liabilities",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Balance Sheet difference (A - L - E)",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Trial Balance closing Dr",
+      "expected": 303900,
+      "actual": 303900,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Trial Balance closing Cr",
+      "expected": 303900,
+      "actual": 303900,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "Trial Balance isBalanced flag (1 = true)",
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "source": "api"
+    },
+    {
+      "name": "TB Cash closing Dr",
+      "expected": 190100,
+      "actual": 190100,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Bank closing Dr",
+      "expected": 109000,
+      "actual": 109000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Receivables closing Dr",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Staff Advances closing Dr",
+      "expected": 400,
+      "actual": 400,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Inventory closing Dr",
+      "expected": 900,
+      "actual": 900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Payables closing Cr",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Owner Capital closing Cr",
+      "expected": 300000,
+      "actual": 300000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Retail sales closing Cr",
+      "expected": 500,
+      "actual": 500,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Wholesale sales closing Cr",
+      "expected": 2400,
+      "actual": 2400,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB COGS closing Dr",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Total closing Dr",
+      "expected": 303900,
+      "actual": 303900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Total closing Cr",
+      "expected": 303900,
+      "actual": 303900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB \"Balanced (Dr = Cr)\" badge visible (1 = yes)",
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Cash",
+      "expected": 190100,
+      "actual": 190100,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Bank",
+      "expected": 109000,
+      "actual": 109000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Receivables",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Staff Advances",
+      "expected": 400,
+      "actual": 400,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Inventory",
+      "expected": 900,
+      "actual": 900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Payables",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Owner Capital",
+      "expected": 300000,
+      "actual": 300000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Net profit / loss",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Total Assets",
+      "expected": 302000,
+      "actual": 302000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Total Liabilities",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Total liabilities & equity",
+      "expected": 302000,
+      "actual": 302000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "BS Balance check (Assets − Liabilities − Equity)",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "P&L Retail sales (net)",
+      "expected": 500,
+      "actual": 500,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "P&L Wholesale sales (net)",
+      "expected": 2400,
+      "actual": 2400,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "P&L Net sales",
+      "expected": 2900,
+      "actual": 2900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "P&L Cost of goods sold",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "ui",
+      "note": "printed as \"Rs. -1,600.00\" (deduction)"
+    },
+    {
+      "name": "P&L Gross profit",
+      "expected": 1300,
+      "actual": 1300,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "P&L Total operating expenses",
+      "expected": 300,
+      "actual": 300,
+      "pass": true,
+      "source": "ui",
+      "note": "printed as \"Rs. -300.00\" (deduction)"
+    },
+    {
+      "name": "P&L Net profit / loss",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "Stock report: remaining pcs",
+      "expected": 6,
+      "actual": 6,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "Stock report: stock amount",
+      "expected": 900,
+      "actual": 900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Cash closing Dr",
+      "expected": 190100,
+      "actual": 190100,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Bank closing Dr",
+      "expected": 109000,
+      "actual": 109000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Receivables closing Dr",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Staff Advances closing Dr",
+      "expected": 400,
+      "actual": 400,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Inventory closing Dr",
+      "expected": 900,
+      "actual": 900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Payables closing Cr",
+      "expected": 1000,
+      "actual": 1000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Owner Capital closing Cr",
+      "expected": 300000,
+      "actual": 300000,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Retail sales closing Cr",
+      "expected": 500,
+      "actual": 500,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Wholesale sales closing Cr",
+      "expected": 2400,
+      "actual": 2400,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB COGS closing Dr",
+      "expected": 1600,
+      "actual": 1600,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Total closing Dr",
+      "expected": 303900,
+      "actual": 303900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB Total closing Cr",
+      "expected": 303900,
+      "actual": 303900,
+      "pass": true,
+      "source": "ui"
+    },
+    {
+      "name": "TB \"Balanced (Dr = Cr)\" badge visible (1 = yes)",
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "source": "ui"
+    }
+  ],
+  "observations": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "fatal": null,
+  "pass": true
+}

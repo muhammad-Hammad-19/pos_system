@@ -1,0 +1,703 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// B1 — System, Security, RBAC, Audit & Infrastructure Models
+// ============================================================================
+
+model WorkspaceConfig {
+  id                 String   @id @default("ws_default")
+  schemaVersion      Int      @default(1)
+  businessName       String   @default("iSysware Trading ERP")
+  businessNameUr     String   @default("")
+  address            String   @default("")
+  addressUr          String   @default("")
+  phone              String   @default("")
+  email              String   @default("")
+  logoDataUrl        String   @default("")
+  language           String   @default("en")
+  timezone           String   @default("Asia/Karachi")
+  printWidthMm       Int      @default(80)
+  currencyCode       String   @default("PKR")
+  businessDate       String
+  isOwnerInitialized Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model User {
+  id               String           @id @default(cuid())
+  username         String           @unique
+  displayName      String
+  passwordHash     String
+  isProtectedOwner Boolean          @default(false)
+  active           Boolean          @default(true)
+  linkedEmployeeId String?
+  tokenVersion     Int              @default(1)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  linkedEmployee   Employee?        @relation(fields: [linkedEmployeeId], references: [id], onDelete: SetNull)
+  permissions      UserPermission[]
+  sessions         AuthSession[]
+  auditLogs        AuditLog[]
+
+  // D1 actor back-relations
+  contactsCreated    Contact[]            @relation("ContactCreatedBy")
+  employeesCreated   Employee[]           @relation("EmployeeCreatedBy")
+  productsCreated    Product[]            @relation("ProductCreatedBy")
+  tradeDocuments     TradeDocument[]      @relation("TradeDocumentActor")
+  returnEvents       ReturnEvent[]        @relation("ReturnEventActor")
+  inventoryMovements InventoryMovement[]  @relation("InventoryMovementActor")
+  journalEntries     JournalEntry[]       @relation("JournalEntryActor")
+  settlements        SettlementRecord[]   @relation("SettlementActor")
+  salaryAccruals     StaffSalaryAccrual[] @relation("SalaryAccrualActor")
+  expenses           ExpenseRecord[]      @relation("ExpenseActor")
+  dayClosings        DayClosing[]         @relation("DayClosingActor")
+  backups            BackupHistory[]      @relation("BackupCreatedBy")
+}
+
+model UserPermission {
+  id        String   @id @default(cuid())
+  userId    String
+  routeId   String
+  grantedBy String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, routeId])
+  @@index([userId])
+}
+
+model AuthSession {
+  id           String    @id @default(cuid())
+  userId       String
+  tokenVersion Int
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  revokeReason String?
+  createdAt    DateTime  @default(now())
+  lastSeenAt   DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id               String   @id @default(cuid())
+  actorUserId      String?
+  actorUsername    String
+  actorDisplayName String
+  action           String
+  entityType       String
+  entityId         String?
+  outcome          String
+  metadataJson     String?
+  beforeJson       String?
+  afterJson        String?
+  ipAddress        String?
+  requestId        String?
+  createdAt        DateTime @default(now())
+  actor            User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([entityType, entityId])
+  @@index([action, outcome])
+}
+
+model IdempotencyRecord {
+  requestId    String   @id
+  actorUserId  String?
+  operation    String
+  payloadHash  String
+  statusCode   Int
+  responseJson String
+  createdAt    DateTime @default(now())
+
+  @@index([operation, createdAt])
+}
+
+model SequenceCounter {
+  key          String   @id
+  currentValue Int      @default(0)
+  updatedAt    DateTime @updatedAt
+}
+
+model SystemMetadata {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================================
+// D1 — Master Accounts, Chart of Accounts & Units
+// ============================================================================
+
+model ChartAccount {
+  code               String         @id
+  name               String         @unique
+  nameUr             String         @default("")
+  type               String
+  subGroup           String
+  normalBalance      String
+  parentCode         String?
+  isCashBank         Boolean        @default(false)
+  isProtectedControl Boolean        @default(false)
+  isPostable         Boolean        @default(true)
+  active             Boolean        @default(true)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  parent             ChartAccount?  @relation("AccountHierarchy", fields: [parentCode], references: [code], onDelete: Restrict)
+  children           ChartAccount[] @relation("AccountHierarchy")
+
+  journalLines           JournalLine[]
+  tradeDocsPayment       TradeDocument[]     @relation("TradeDocPaymentAccount")
+  returnEventsRefund     ReturnEvent[]       @relation("ReturnRefundAccount")
+  settlements            SettlementRecord[]  @relation("SettlementPaymentAccount")
+  expensesAccount        ExpenseRecord[]     @relation("ExpenseTargetAccount")
+  expensesPaymentAccount ExpenseRecord[]     @relation("ExpensePaymentAccount")
+  dayClosingAccounts     DayClosingAccount[]
+
+  @@index([type, active])
+  @@index([isCashBank, active])
+}
+
+model Contact {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  name            String
+  nameUr          String   @default("")
+  phone           String   @default("")
+  normalizedPhone String   @default("")
+  address         String   @default("")
+  email           String   @default("")
+  accountName     String   @default("")
+  accountTitle    String   @default("")
+  ibanNumber      String   @default("")
+  accountNo       String   @default("")
+  isCustomer      Boolean  @default(false)
+  isSupplier      Boolean  @default(false)
+  active          Boolean  @default(true)
+  hasActivity     Boolean  @default(false)
+  createdByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  createdBy       User?    @relation("ContactCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  tradeDocuments TradeDocument[]
+  journalEntries JournalEntry[]
+  journalLines   JournalLine[]
+  settlements    SettlementRecord[]
+
+  @@index([normalizedPhone])
+  @@index([isCustomer, active])
+  @@index([isSupplier, active])
+  @@index([name])
+}
+
+model Employee {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  name            String
+  designation     String   @default("")
+  phone           String   @default("")
+  normalizedPhone String   @default("")
+  email           String   @default("")
+  address         String   @default("")
+  salaryPaisa     BigInt   @default(0)
+  pictureDataUrl  String   @default("")
+  active          Boolean  @default(true)
+  hasActivity     Boolean  @default(false)
+  createdByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  createdBy       User?    @relation("EmployeeCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  users          User[]
+  salaryAccruals StaffSalaryAccrual[]
+  settlements    SettlementRecord[]
+  journalEntries JournalEntry[]
+  journalLines   JournalLine[]
+
+  @@index([active, name])
+  @@index([normalizedPhone])
+}
+
+model UnitSetting {
+  id               String   @id @default("unit_settings_default")
+  mode             String   @default("all")
+  enabledUnitsJson String
+  updatedAt        DateTime @updatedAt
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  sku             String   @unique
+  name            String
+  nameUr          String   @default("")
+  category        String
+  measureCategory String
+  unit            String
+  packing         String   @default("")
+  barcode         String   @unique
+  pictureDataUrl  String   @default("")
+  minStockQty     String   @default("0")
+  costPaisa       BigInt   @default(0)
+  wholesalePaisa  BigInt   @default(0)
+  retailPaisa     BigInt   @default(0)
+  packRatiosJson  String   @default("{}")
+  active          Boolean  @default(true)
+  hasActivity     Boolean  @default(false)
+  createdByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  createdBy       User?    @relation("ProductCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  tradeDocumentLines TradeDocumentLine[]
+  returnLines        ReturnLine[]
+  fifoLayers         FifoLayer[]
+  fifoAllocations    FifoAllocation[]
+  inventoryMovements InventoryMovement[]
+
+  @@index([category, active])
+  @@index([name])
+  @@index([measureCategory])
+}
+
+// ============================================================================
+// D1 — Trade Documents, Returns, Inventory & FIFO Persistence
+// ============================================================================
+
+model TradeDocument {
+  id                   String        @id @default(cuid())
+  ref                  String        @unique
+  kind                 String
+  saleType             String?
+  printName            String?
+  isOpening            Boolean       @default(false)
+  isOtherIncome        Boolean       @default(false)
+  status               String        @default("POSTED")
+  contactId            String?
+  supplierRef          String?
+  supplierPurchaseRef  String?
+  businessDate         String
+  paymentAccountCode   String?
+  note                 String        @default("")
+  billDiscountPct      String        @default("0")
+  billDiscountPaisa    BigInt        @default(0)
+  chargesPaisa         BigInt        @default(0)
+  grossPaisa           BigInt        @default(0)
+  itemDiscountPaisa    BigInt        @default(0)
+  netPaisa             BigInt        @default(0)
+  totalPaisa           BigInt        @default(0)
+  paidPaisa            BigInt        @default(0)
+  tenderPaisa          BigInt        @default(0)
+  changePaisa          BigInt        @default(0)
+  previousBalancePaisa BigInt        @default(0)
+  costPaisa            BigInt        @default(0)
+  offsetPaisa          BigInt        @default(0)
+  chargesReason        String?
+  currentRevision      Int           @default(1)
+  returned             Boolean       @default(false)
+  reversedByDocId      String?
+  actorUserId          String
+  actorName            String
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  contact              Contact?      @relation(fields: [contactId], references: [id], onDelete: Restrict)
+  paymentAccount       ChartAccount? @relation("TradeDocPaymentAccount", fields: [paymentAccountCode], references: [code], onDelete: Restrict)
+  actor                User          @relation("TradeDocumentActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  lines              TradeDocumentLine[]
+  returns            ReturnEvent[]
+  fifoLayers         FifoLayer[]
+  inventoryMovements InventoryMovement[]
+  settlements        SettlementRecord[]
+  revisions          InvoiceRevision[]
+
+  @@index([kind, businessDate])
+  @@index([contactId, kind, businessDate])
+  @@index([businessDate, status])
+  @@index([actorUserId])
+}
+
+model InvoiceRevision {
+  id                   String        @id @default(cuid())
+  docId                String
+  docRef               String
+  revisionNumber       Int
+  editReason           String
+  previousSnapshotJson String
+  updatedSnapshotJson  String
+  previousTotalPaisa   BigInt        @default(0)
+  revisedTotalPaisa    BigInt        @default(0)
+  adjustmentJournalId  String?
+  editedByUserId       String
+  editedByName         String
+  createdAt            DateTime      @default(now())
+  doc                  TradeDocument @relation(fields: [docId], references: [id], onDelete: Restrict)
+
+  @@unique([docId, revisionNumber])
+  @@index([docId, createdAt])
+}
+
+model TradeDocumentLine {
+  id                         String        @id @default(cuid())
+  docId                      String
+  lineIndex                  Int
+  productId                  String
+  productName                String
+  productNameUr              String        @default("")
+  stockUnit                  String
+  entryUnit                  String
+  paidEntryQty               String
+  bonusEntryQty              String        @default("0")
+  totalEntryQty              String
+  basePaidQty                String
+  baseBonusQty               String        @default("0")
+  baseTotalQty               String
+  stockFactor                String
+  ratePerEnteredUnit         String
+  grossPaisa                 BigInt        @default(0)
+  lineDiscountPct            String        @default("0")
+  lineDiscountPaisa          BigInt        @default(0)
+  billDiscountAllocatedPaisa BigInt        @default(0)
+  chargesAllocatedPaisa      BigInt        @default(0)
+  netPaisa                   BigInt        @default(0)
+  totalPaisa                 BigInt        @default(0)
+  costPaisa                  BigInt        @default(0)
+  doc                        TradeDocument @relation(fields: [docId], references: [id], onDelete: Restrict)
+  product                    Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  returnLines        ReturnLine[]
+  fifoLayers         FifoLayer[]
+  fifoAllocations    FifoAllocation[]
+  inventoryMovements InventoryMovement[]
+
+  @@unique([docId, lineIndex])
+  @@index([productId])
+}
+
+model ReturnEvent {
+  id                   String        @id @default(cuid())
+  sourceDocId          String
+  returnRef            String        @unique
+  returnKind           String
+  returnDate           String
+  reason               String
+  disposition          String?
+  totalPaisa           BigInt        @default(0)
+  costPaisa            BigInt        @default(0)
+  variancePaisa        BigInt        @default(0)
+  refundPaisa          BigInt        @default(0)
+  refundMode           String
+  refundAccountCode    String?
+  previousBalancePaisa BigInt        @default(0)
+  actorUserId          String
+  actorName            String
+  createdAt            DateTime      @default(now())
+  sourceDoc            TradeDocument @relation(fields: [sourceDocId], references: [id], onDelete: Restrict)
+  refundAccount        ChartAccount? @relation("ReturnRefundAccount", fields: [refundAccountCode], references: [code], onDelete: Restrict)
+  actor                User          @relation("ReturnEventActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  lines              ReturnLine[]
+  inventoryMovements InventoryMovement[]
+
+  @@index([sourceDocId, returnDate])
+  @@index([returnKind, returnDate])
+}
+
+model ReturnLine {
+  id               String            @id @default(cuid())
+  returnEventId    String
+  sourceDocLineId  String
+  lineIndex        Int
+  productId        String
+  productName      String
+  entryUnit        String
+  returnedEntryQty String
+  returnedBaseQty  String
+  totalPaisa       BigInt            @default(0)
+  costPaisa        BigInt            @default(0)
+  disposition      String?
+  returnEvent      ReturnEvent       @relation(fields: [returnEventId], references: [id], onDelete: Restrict)
+  sourceDocLine    TradeDocumentLine @relation(fields: [sourceDocLineId], references: [id], onDelete: Restrict)
+  product          Product           @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  fifoAllocations FifoAllocation[]
+
+  @@unique([returnEventId, lineIndex])
+  @@index([sourceDocLineId])
+  @@index([productId])
+}
+
+model FifoLayer {
+  id                  String             @id @default(cuid())
+  productId           String
+  sourceRef           String
+  sourceDocId         String?
+  sourceDocLineId     String?
+  businessDate        String
+  seq                 Int
+  isFocZeroCost       Boolean            @default(false)
+  originalQty         String
+  remainingQty        String
+  originalValuePaisa  BigInt
+  remainingValuePaisa BigInt
+  createdAt           DateTime           @default(now())
+  product             Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+  sourceDoc           TradeDocument?     @relation(fields: [sourceDocId], references: [id], onDelete: Restrict)
+  sourceDocLine       TradeDocumentLine? @relation(fields: [sourceDocLineId], references: [id], onDelete: Restrict)
+
+  allocations FifoAllocation[]
+
+  @@unique([productId, seq])
+  @@index([productId, businessDate, seq])
+  @@index([sourceDocId])
+}
+
+model FifoAllocation {
+  id           String             @id @default(cuid())
+  layerId      String
+  productId    String
+  docLineId    String?
+  returnLineId String?
+  movementId   String?
+  direction    String
+  qty          String
+  costPaisa    BigInt
+  createdAt    DateTime           @default(now())
+  layer        FifoLayer          @relation(fields: [layerId], references: [id], onDelete: Restrict)
+  product      Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+  docLine      TradeDocumentLine? @relation(fields: [docLineId], references: [id], onDelete: Restrict)
+  returnLine   ReturnLine?        @relation(fields: [returnLineId], references: [id], onDelete: Restrict)
+  movement     InventoryMovement? @relation(fields: [movementId], references: [id], onDelete: Restrict)
+
+  @@index([layerId])
+  @@index([docLineId])
+  @@index([returnLineId])
+  @@index([productId])
+}
+
+model InventoryMovement {
+  id              String             @id @default(cuid())
+  businessDate    String
+  ref             String
+  productId       String
+  unit            String
+  qtyChange       String
+  costPaisa       BigInt             @default(0)
+  reason          String             @default("")
+  kind            String
+  sourceDocId     String?
+  sourceDocLineId String?
+  returnEventId   String?
+  actorUserId     String
+  actorName       String
+  createdAt       DateTime           @default(now())
+  product         Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+  sourceDoc       TradeDocument?     @relation(fields: [sourceDocId], references: [id], onDelete: Restrict)
+  sourceDocLine   TradeDocumentLine? @relation(fields: [sourceDocLineId], references: [id], onDelete: Restrict)
+  returnEvent     ReturnEvent?       @relation(fields: [returnEventId], references: [id], onDelete: Restrict)
+  actor           User               @relation("InventoryMovementActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  fifoAllocations FifoAllocation[]
+
+  @@index([productId, businessDate, createdAt])
+  @@index([kind, businessDate])
+  @@index([sourceDocId])
+}
+
+// ============================================================================
+// D1 — Accounting Journals, Settlements, Staff, Expenses, Day End & Backup
+// ============================================================================
+
+model JournalEntry {
+  id                String         @id @default(cuid())
+  ref               String
+  businessDate      String
+  entryType         String
+  status            String         @default("POSTED")
+  description       String
+  contactId         String?
+  employeeId        String?
+  sourceType        String?
+  sourceId          String?
+  reversalOfEntryId String?
+  actorUserId       String
+  actorName         String
+  createdAt         DateTime       @default(now())
+  contact           Contact?       @relation(fields: [contactId], references: [id], onDelete: Restrict)
+  employee          Employee?      @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  actor             User           @relation("JournalEntryActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  reversalOf        JournalEntry?  @relation("JournalReversal", fields: [reversalOfEntryId], references: [id], onDelete: Restrict)
+  reversedBy        JournalEntry[] @relation("JournalReversal")
+
+  lines          JournalLine[]
+  settlements    SettlementRecord[]
+  salaryAccruals StaffSalaryAccrual[]
+  expenses       ExpenseRecord[]
+
+  @@index([businessDate, entryType])
+  @@index([ref])
+  @@index([contactId, businessDate])
+  @@index([employeeId, businessDate])
+  @@index([sourceType, sourceId])
+}
+
+model JournalLine {
+  id          String       @id @default(cuid())
+  entryId     String
+  lineIndex   Int
+  accountCode String
+  debitPaisa  BigInt       @default(0)
+  creditPaisa BigInt       @default(0)
+  contactId   String?
+  employeeId  String?
+  note        String       @default("")
+  entry       JournalEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+  account     ChartAccount @relation(fields: [accountCode], references: [code], onDelete: Restrict)
+  contact     Contact?     @relation(fields: [contactId], references: [id], onDelete: Restrict)
+  employee    Employee?    @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  @@unique([entryId, lineIndex])
+  @@index([accountCode, entryId])
+  @@index([contactId, accountCode])
+  @@index([employeeId, accountCode])
+}
+
+model SettlementRecord {
+  id             String         @id @default(cuid())
+  businessDate   String
+  ref            String
+  batchId        String?
+  contactId      String?
+  employeeId     String?
+  docId          String?
+  journalEntryId String?
+  kind           String
+  allocationKind String
+  accountCode    String
+  amountPaisa    BigInt
+  actorUserId    String
+  createdAt      DateTime       @default(now())
+  contact        Contact?       @relation(fields: [contactId], references: [id], onDelete: Restrict)
+  employee       Employee?      @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  doc            TradeDocument? @relation(fields: [docId], references: [id], onDelete: Restrict)
+  journalEntry   JournalEntry?  @relation(fields: [journalEntryId], references: [id], onDelete: Restrict)
+  account        ChartAccount   @relation("SettlementPaymentAccount", fields: [accountCode], references: [code], onDelete: Restrict)
+  actor          User           @relation("SettlementActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([contactId, businessDate])
+  @@index([employeeId, businessDate])
+  @@index([docId])
+  @@index([accountCode, businessDate])
+}
+
+model StaffSalaryAccrual {
+  id             String        @id @default(cuid())
+  ref            String        @unique
+  employeeId     String
+  businessDate   String
+  amountPaisa    BigInt
+  paidPaisa      BigInt        @default(0)
+  note           String        @default("")
+  journalEntryId String?
+  actorUserId    String
+  actorName      String
+  createdAt      DateTime      @default(now())
+  employee       Employee      @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  journalEntry   JournalEntry? @relation(fields: [journalEntryId], references: [id], onDelete: Restrict)
+  actor          User          @relation("SalaryAccrualActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([employeeId, businessDate])
+}
+
+model ExpenseRecord {
+  id                 String        @id @default(cuid())
+  ref                String
+  businessDate       String
+  accountCode        String
+  accountName        String
+  description        String        @default("")
+  amountPaisa        BigInt
+  paidPaisa          BigInt
+  paymentAccountCode String
+  journalEntryId     String?
+  actorUserId        String
+  actorName          String
+  createdAt          DateTime      @default(now())
+  account            ChartAccount  @relation("ExpenseTargetAccount", fields: [accountCode], references: [code], onDelete: Restrict)
+  paymentAccount     ChartAccount  @relation("ExpensePaymentAccount", fields: [paymentAccountCode], references: [code], onDelete: Restrict)
+  journalEntry       JournalEntry? @relation(fields: [journalEntryId], references: [id], onDelete: Restrict)
+  actor              User          @relation("ExpenseActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([accountCode, businessDate])
+  @@index([paymentAccountCode, businessDate])
+}
+
+model DayClosing {
+  id                String   @id @default(cuid())
+  closedDate        String   @unique
+  nextBusinessDate  String
+  salesCount        Int      @default(0)
+  purchasesCount    Int      @default(0)
+  returnsCount      Int      @default(0)
+  voucherCount      Int      @default(0)
+  expectedCashPaisa BigInt?
+  actualCashPaisa   BigInt?
+  variancePaisa     BigInt?
+  varianceReason    String?
+  closedByUserId    String
+  closedByName      String
+  closedAt          DateTime @default(now())
+  autoBackupStatus  String   @default("skipped")
+  autoBackupError   String?
+  closedBy          User     @relation("DayClosingActor", fields: [closedByUserId], references: [id], onDelete: Restrict)
+
+  accounts DayClosingAccount[]
+}
+
+model DayClosingAccount {
+  id            String       @id @default(cuid())
+  dayClosingId  String
+  accountCode   String
+  accountName   String
+  openingPaisa  BigInt
+  receivedPaisa BigInt
+  paidPaisa     BigInt
+  closingPaisa  BigInt
+  actualPaisa   BigInt?
+  variancePaisa BigInt?
+  dayClosing    DayClosing   @relation(fields: [dayClosingId], references: [id], onDelete: Restrict)
+  account       ChartAccount @relation(fields: [accountCode], references: [code], onDelete: Restrict)
+
+  @@unique([dayClosingId, accountCode])
+}
+
+model BackupHistory {
+  id              String    @id @default(cuid())
+  backupType      String
+  businessDate    String
+  fileName        String
+  filePath        String?
+  byteSize        BigInt    @default(0)
+  checksumSha256  String
+  schemaVersion   Int
+  status          String
+  errorMessage    String?
+  restoredAt      DateTime?
+  createdByUserId String?
+  createdAt       DateTime  @default(now())
+  createdBy       User?     @relation("BackupCreatedBy", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([backupType, businessDate])
+}

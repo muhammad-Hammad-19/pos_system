@@ -1,0 +1,39 @@
+﻿iSysware Trading ERP
+Trial Balance
+Period: All history — 2026-12-06
+Filters: All records
+
+Account code,Account name,Opening Dr,Opening Cr,Period Dr,Period Cr,Closing Dr,Closing Cr
+1000,Cash in Hand,Rs. 0.00,Rs. 0.00,"Rs. 201,300.00","Rs. 11,200.00","Rs. 190,100.00",Rs. 0.00
+1010,Bank Account,Rs. 0.00,Rs. 0.00,"Rs. 110,000.00","Rs. 1,000.00","Rs. 109,000.00",Rs. 0.00
+1020,JazzCash,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+1030,Easypaisa,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+1100,Trade Receivables,Rs. 0.00,Rs. 0.00,"Rs. 2,900.00","Rs. 1,300.00","Rs. 1,600.00",Rs. 0.00
+1110,Supplier Advances,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+1120,Staff Advances,Rs. 0.00,Rs. 0.00,Rs. 400.00,Rs. 0.00,Rs. 400.00,Rs. 0.00
+1200,Inventory,Rs. 0.00,Rs. 0.00,"Rs. 2,500.00","Rs. 1,600.00",Rs. 900.00,Rs. 0.00
+1300,Fixed Assets,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+2000,Trade Payables,Rs. 0.00,Rs. 0.00,"Rs. 1,500.00","Rs. 2,500.00",Rs. 0.00,"Rs. 1,000.00"
+2010,Client Advances,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+2030,Expense Payables,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+2040,Salary Payables,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+3000,Owner Capital,Rs. 0.00,Rs. 0.00,Rs. 0.00,"Rs. 300,000.00",Rs. 0.00,"Rs. 300,000.00"
+3010,Owner Drawings,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+4000,Retail Sales,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 500.00,Rs. 0.00,Rs. 500.00
+4010,Wholesale Sales,Rs. 0.00,Rs. 0.00,Rs. 0.00,"Rs. 2,400.00",Rs. 0.00,"Rs. 2,400.00"
+4100,Other Operating Income,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+4200,Non-operating Income,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+5000,Cost of Goods Sold,Rs. 0.00,Rs. 0.00,"Rs. 1,600.00",Rs. 0.00,"Rs. 1,600.00",Rs. 0.00
+6-001,Shop Rent,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6-002,Utilities,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6-003,Transport,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6-004,Maintenance,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6-005,Marketing,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6-006,Office Expenses,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6-007,Miscellaneous,Rs. 0.00,Rs. 0.00,Rs. 300.00,Rs. 0.00,Rs. 300.00,Rs. 0.00
+6000,Operating Expenses,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6010,Staff Salaries,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6020,Stock Loss,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+6100,Finance Costs,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00,Rs. 0.00
+Total,,Rs. 0.00,Rs. 0.00,"Rs. 320,500.00","Rs. 320,500.00","Rs. 303,900.00","Rs. 303,900.00"
+

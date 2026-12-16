@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-12-06T15:54:29.125Z",
+  "checks": [
+    {
+      "name": "A previous version is installed",
+      "ok": true,
+      "detail": "installed=1.0.0"
+    },
+    {
+      "name": "Old version running before the upgrade",
+      "ok": true,
+      "detail": "processes=1"
+    },
+    {
+      "name": "Upgrade installer finished and closed the running application",
+      "ok": true,
+      "detail": "exit=0 processes=0"
+    },
+    {
+      "name": "Installed binaries replaced by the new version",
+      "ok": true,
+      "detail": "1.0.0 -> 1.0.1"
+    },
+    {
+      "name": "Exactly one Desktop shortcut, one Start Menu shortcut and one uninstall entry after upgrade",
+      "ok": true,
+      "detail": "desktop=1 startMenu=1 registry=iSysware Trading ERP|1.0.1|"
+    },
+    {
+      "name": "Upgraded application starts from the installed EXE",
+      "ok": true,
+      "detail": "version=1.0.1"
+    },
+    {
+      "name": "Upgrade kept the workspace: no Owner Setup, same owner signs in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Books identical after upgrade (Net Profit 975, stock 6 pcs / 900, balanced)",
+      "ok": true,
+      "detail": "{\"apiUrl\":\"http://127.0.0.1:57790\",\"tbDr\":30390000,\"tbCr\":30390000,\"balanced\":true,\"netProfit\":97500,\"assets\":30197500,\"onHand\":6,\"stockValue\":90000,\"owner\":true}"
+    },
+    {
+      "name": "No migration was run for an unchanged schema; no outside requests",
+      "ok": true,
+      "detail": "migrationRuns=1"
+    },
+    {
+      "name": "No backend left running after close",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Uninstall removed the program files",
+      "ok": true,
+      "detail": "folder removed"
+    },
+    {
+      "name": "Uninstall removed shortcuts and the uninstall entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Uninstall left the business data untouched (database byte-identical, backups kept)",
+      "ok": true,
+      "detail": "sha256=18107582c45b3608… backups=3"
+    },
+    {
+      "name": "Uninstall did not delete the application-data folder",
+      "ok": true,
+      "detail": "C:\\Users\\muhammad ukasha\\AppData\\Roaming\\iSysware Trading ERP"
+    },
+    {
+      "name": "Reinstall completed",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "Reinstalled application reopens the retained books without reseeding",
+      "ok": true,
+      "detail": "{\"apiUrl\":\"http://127.0.0.1:58042\",\"tbDr\":30390000,\"tbCr\":30390000,\"balanced\":true,\"netProfit\":97500,\"assets\":30197500,\"onHand\":6,\"stockValue\":90000,\"owner\":true}"
+    }
+  ],
+  "pass": true,
+  "finishedAt": "2026-12-06T16:03:15.259Z"
+}

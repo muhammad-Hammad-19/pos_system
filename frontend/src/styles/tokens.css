@@ -1,0 +1,77 @@
+@font-face {
+  font-family: 'ERP Latin';
+  src: local('Inter'), local('Inter 18pt'), local('Arial'), local('Liberation Sans');
+  unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq'), local('Jameel Noori Nastaleeq Regular');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda';
+  src: local('Jameel Noori Nastaleeq Kasheeda');
+  font-display: swap;
+}
+
+:root {
+  /* V35 Approved Red & White Theme RGB channels (for Tailwind opacity modifiers) */
+  --sidebar-bg-rgb: 137 36 38;
+  --sidebar-hover-rgb: 157 45 47;
+  --sidebar-border-rgb: 115 28 30;
+  --navy-rgb: 38 38 38;
+  --brand-rgb: 179 49 50;
+  --brand-hover-rgb: 146 36 38;
+  --brand-soft-rgb: 249 233 230;
+  --brand-tint-rgb: 253 246 245;
+  --brand-border-rgb: 223 195 190;
+  --table-head-rgb: 249 233 230;
+  --table-head-text-rgb: 115 30 32;
+  --gold-rgb: 231 188 117;
+  --bg-rgb: 247 245 244;
+  --surface-rgb: 255 255 255;
+  --line-rgb: 229 218 216;
+  --line-soft-rgb: 239 231 229;
+  --row-alt-rgb: 250 247 246;
+  --row-total-rgb: 245 232 229;
+  --ink-rgb: 38 38 38;
+  --muted-rgb: 102 91 89;
+  --green-rgb: 21 128 61;
+  --red-rgb: 180 83 9;
+  --danger-rgb: 185 28 28;
+
+  /* V35 Approved Hex Tokens */
+  --sidebar-bg: #892426;
+  --sidebar-hover: #9d2d2f;
+  --sidebar-border: #731c1e;
+  --navy: #262626;
+  --blue: #B33132;
+  --brand: #B33132;
+  --blue-hover: #922426;
+  --brand-hover: #922426;
+  --blue-soft: #F9E9E6;
+  --brand-soft: #F9E9E6;
+  --blue-tint: #FDF6F5;
+  --brand-tint: #FDF6F5;
+  --brand-border: #DFC3BE;
+  --table-head: #F9E9E6;
+  --table-head-text: #731E20;
+  --gold: #E7BC75;
+  --bg: #F7F5F4;
+  --surface: #FFFFFF;
+  --line: #E5DAD8;
+  --line-soft: #EFE7E5;
+  --row-alt: #FAF7F6;
+  --row-total: #F5E8E5;
+  --ink: #262626;
+  --muted: #665B59;
+  --green: #15803d;
+  --red: #b45309;
+  --danger: #b91c1c;
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 68px;
+  --topbar-height: 65px;
+  --urdu-font: 'ERP Latin', 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Kasheeda';
+}
